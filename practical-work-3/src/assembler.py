@@ -17,6 +17,7 @@ OPCODE_BITS = 6
 REGISTER_BITS = 5
 CONSTANT_BITS = 28
 OFFSET_BITS = 16
+INSTRUCTION_PARTS_COUNT = 2
 
 C_SHIFT = OPCODE_BITS + REGISTER_BITS
 D_SHIFT = C_SHIFT + OFFSET_BITS
@@ -130,7 +131,7 @@ def parse_instruction(line: str) -> dict[str, int]:
     if command not in INSTRUCTIONS:
         raise ValueError(f"Неизвестная команда: {command}")
 
-    if len(parts) != 2:
+    if len(parts) != INSTRUCTION_PARTS_COUNT:
         raise ValueError(f"Отсутствуют операнды: {command}")
 
     operands = [item.strip() for item in parts[1].split(",")]

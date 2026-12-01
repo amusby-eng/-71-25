@@ -1,0 +1,16 @@
+def semester := q(Осенний);
+
+$[
+    institution: q(Университет),
+    faculty: q(Информатика),
+    semester: |semester|,
+    groups: {
+        $[name: q(ИС-1), students: 25].
+        $[name: q(ИС-2), students: 28]
+    },
+    subjects: {q(Программирование). q(Математика)},
+    schedule: $[
+        day: q(Понедельник),
+        lessons: {q(Базы данных). q(Алгоритмы)}
+    ]
+]

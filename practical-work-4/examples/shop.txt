@@ -1,0 +1,12 @@
+def price := 1500;
+
+$[
+    name: q(Интернет-магазин),
+    product: q(Ноутбук),
+    price: |price|,
+    available: {q(Москва). q(Казань)},
+    details: $[
+        category: q(Электроника),
+        quantity: 10
+    ]
+]
